@@ -7,27 +7,27 @@ type admin = {
   role: string
 }
 
-interface UserName{
-  name: string
-}
+// interface UserName{
+//   name: string
+// }
 
 type status = "admin" | "user" | "pending";
 
 type SuperAdmin = User & admin;
 
-interface FullUser extends User, UserName, admin {}
+// interface FullUser extends User, UserName, admin {}
 
-const user:SuperAdmin = {
-  name: "John",
-  age: 30,
-  role: "admin"
-}
+// const user:SuperAdmin = {
+//   name: "John",
+//   age: 30,
+//   role: "admin"
+// }
 
-const user2:FullUser = {
-  name: "John",
-  age: 30,
-  role: "admin"
-}
+// const user2:FullUser = {
+//   name: "John",
+//   age: 30,
+//   role: "admin"
+// }
 
 function identity<T>(value: T): T {
   return value;
@@ -38,7 +38,7 @@ const result2 = identity(100);
 
 result1.toUpperCase();
 result2.toFixed(2);
-result1.toFixed(2);
+// result1.toFixed(2);
 
 interface User {
   id: number;
@@ -56,8 +56,46 @@ const user1: PublicUser = {
   email: "gaurav@example.com"
 };
 
-const user2: UserWithoutPassword = {
-  id: 101,
-  name: "Gaurav",
-  email: "gaurav@example.com"
-};
+// const user2: UserWithoutPassword = {
+//   id: 101,
+//   name: "Gaurav",
+//   email: "gaurav@example.com"
+// };
+
+interface User {
+  id: number;
+  name: string;
+  isActive: boolean;
+}
+
+type UserKeys = keyof User;
+
+type UserName = User["name"];
+type UserId = User["id"];
+type UserValue = User[keyof User];
+
+type Success_msg = {
+  status: "success",
+  data: string
+}
+
+type Error_msg = {
+  status: "error",
+  error: string
+}
+
+type Loading_msg = {
+  status: "loading"
+}
+
+type ApiResponse = Success_msg | Error_msg | Loading_msg;
+
+function get_ApiResponse(response: ApiResponse) {
+  console.log("Response", response);
+  
+  if (response.status === "success") {
+    console.log(response.data);
+  }
+}
+
+get_ApiResponse({status: "success", data: "Data fetched successfully"})
