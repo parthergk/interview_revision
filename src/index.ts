@@ -99,3 +99,19 @@ function get_ApiResponse(response: ApiResponse) {
 }
 
 get_ApiResponse({status: "success", data: "Data fetched successfully"})
+
+function isString(value: unknown): value is string {
+  return typeof value === "string";
+}
+
+function printValue(value: unknown) {
+  console.log(isString(value));
+  
+  if (isString(value)) {
+    console.log(value.toUpperCase()); // Valid
+  }
+}
+
+printValue("gaurav")
+
+
