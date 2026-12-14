@@ -127,3 +127,16 @@ console.log(user0);
 
 user2.push(54);
 console.log(user2);
+
+type Role = "admin" | "user";
+
+enum UserRole {
+  Admin = "admin",
+  User = "user"
+}
+
+let role1: Role = "admin";
+let role2: UserRole = UserRole.Admin;
+
+role1 = "user"; 
+role2 = "user";
