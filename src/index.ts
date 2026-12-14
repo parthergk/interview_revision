@@ -139,4 +139,31 @@ let role1: Role = "admin";
 let role2: UserRole = UserRole.Admin;
 
 role1 = "user"; 
-role2 = "user";
+
+
+interface ApiUser{
+  id: number,
+  name: string
+}
+
+interface ApiRes <T>{
+  status: string,
+  data: T
+}
+
+
+const resp: ApiRes<ApiUser> = {
+  status: "success",
+  data: {
+    id: 1,
+    name: "gaurav"
+  }
+}
+
+type AllUsers = string[]
+
+
+const resp0: ApiRes<AllUsers> = {
+  status: "success",
+  data: ["Gaurav", "swati"]
+}
