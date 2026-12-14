@@ -115,3 +115,15 @@ function printValue(value: unknown) {
 printValue("gaurav")
 
 
+const newValue = "gaurav";
+
+console.log(typeof newValue)
+
+let user0: (string | number)[] = ["Gaurav", 25, 21, "swati"];
+
+let user2: [string, number] = ["Gaurav", 25];
+
+console.log(user0);
+
+user2.push(54);
+console.log(user2);
