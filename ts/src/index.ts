@@ -167,3 +167,31 @@ const resp0: ApiRes<AllUsers> = {
   status: "success",
   data: ["Gaurav", "swati"]
 }
+
+
+function printSomething<T> (item: T, somethingElse: unknown){
+  console.log(typeof item)
+}
+
+//generic
+
+type ApiResp<T> = {
+  data: T,
+  status: number,
+  sucess: boolean
+}
+
+interface Usr {
+  id: number,
+  name: string
+}
+
+
+const result: ApiResp<Usr> = {
+  data: {
+    id: 1,
+    name: "gaurav"
+  },
+  status: 200,
+  sucess: true
+}
