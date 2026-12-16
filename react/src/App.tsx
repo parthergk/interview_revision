@@ -1,19 +1,13 @@
-import { useRef } from "react"
+import EventExamples from "./components/EventExamples";
+import UseRefExample from "./components/UseRefExample";
 
 function App() {
-  const inputRef = useRef<HTMLInputElement>(null);
-  
-  function handlePrint() {
-    console.log("input value: ", inputRef.current?.value);
-  }
-
   return (
     <main className="app">
       <h1>React Revision</h1>
-      <input type="text" ref={inputRef} />
-      <button onClick={handlePrint}>Print</button>
+      <EventExamples/>
     </main>
-  )
+  );
 }
 
-export default App
+export default App;
